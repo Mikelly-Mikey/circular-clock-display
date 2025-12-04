@@ -1,0 +1,171 @@
+body {
+  background-color: #1a1a1a; /* Very dark background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Modern font */
+  color: #b0b0b0; /* Light grey for unhighlighted text */
+  overflow: hidden; /* Prevent scrollbars */
+}
+
+.clock-container {
+  width: 450px; /* Overall clock size */
+  height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.clock-dial {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #252525; /* Inner dark background */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.7),
+    /* Outer shadow */ inset 0 0 10px rgba(0, 0, 0, 0.5); /* Inner shadow for depth */
+  display: flex; /* To center rings */
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- Center Content --- */
+.center-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 100; /* Above all rings */
+  /* Style it as the innermost circle */
+  width: 60px;
+  height: 60px;
+  background-color: #3a3a3a;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #e0e0e0;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.6);
+  border: 1px solid #444;
+}
+
+/* --- Ring Base Styles --- */
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth rotation */
+  /* Center the rings within their parent */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ring-item {
+  position: absolute;
+  font-size: 0.7em;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: center;
+  height: 1em; /* For vertical centering of text */
+  line-height: 1em;
+  user-select: none;
+  pointer-events: none; /* Make sure items don't interfere with clicks */
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+.ring-item.highlight {
+  color: #00ffff; /* A vibrant cyan for highlighted text */
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.8), 0 0 15px rgba(0, 255, 255, 0.5); /* Stronger glow */
+}
+
+/* Update your style.css with these specific widths: */
+
+/* Seconds Ring - Smallest */
+.seconds-ring {
+  width: 110px;
+  height: 110px;
+  background-color: #333;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+.seconds-ring .ring-item {
+  font-size: 0.6em;
+}
+
+/* Minutes Ring */
+.minutes-ring {
+  width: 170px;
+  height: 170px;
+  background-color: #2f2f2f;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+.minutes-ring .ring-item {
+  font-size: 0.65em;
+}
+
+/* Hours Ring */
+.hours-ring {
+  width: 230px;
+  height: 230px;
+  background-color: #2b2b2b;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+.hours-ring .ring-item {
+  font-size: 0.7em;
+}
+
+/* Days Ring - Now more visible */
+.days-ring {
+  width: 290px;
+  height: 290px;
+  background-color: #272727;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+.days-ring .ring-item {
+  font-size: 0.75em;
+}
+
+/* Dates Ring */
+.dates-ring {
+  width: 350px;
+  height: 350px;
+  background-color: #232323;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Months Ring - Outermost */
+.months-ring {
+  width: 410px;
+  height: 410px;
+  background-color: #1f1f1f;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Update the Highlight Indicator positioning based on new ring radii: */
+.indicator-seconds {
+  top: calc(50% - 55px - 5px);
+}
+.indicator-minutes {
+  top: calc(50% - 85px - 5px);
+}
+.indicator-hours {
+  top: calc(50% - 115px - 5px);
+}
+.indicator-days {
+  top: calc(50% - 145px - 5px);
+}
+.indicator-dates {
+  top: calc(50% - 175px - 5px);
+}
+.indicator-months {
+  top: calc(50% - 205px - 5px);
+}
